@@ -94,34 +94,33 @@ def right(game_state):
     
 #---TP1---    
 def pacman_reactive_agent(game_state):
-    best_score = -1
-    best_direction = game_state['pacman']['direction']
+    scores = {}
 
     for direction, perceptions_functions_by_direction in available_directions.items():
-        score = 0
-        if perceptions_functions_by_direction[0](game_state):
-            score = -99999
-        else:
+        scores[direction] = __calculate_score(game_state, perceptions_functions_by_direction)
 
-            dots = perceptions_functions_by_direction[1](game_state, DISTANCE)              # dots
-            ghost = perceptions_functions_by_direction[2](game_state, DISTANCE)             # ghost
-            ghost_frightened = perceptions_functions_by_direction[3](game_state, DISTANCE)  # ghost_frightened
+    best_score = max(scores.values())
+    best_directions = []
 
-            score = dots - 15 * ghost + 10 * ghost_frightened
+    for direction in available_directions:
+        if scores[direction] == best_score:
+            best_directions.append(direction)
 
-        if score > best_score:
-            best_score = score
-            best_direction = direction
+    current_direction = game_state['pacman']['direction']
 
-    if best_direction:
-        if best_direction == 'up':
-            up(game_state)
-        elif best_direction == 'down':
-            down(game_state)
-        elif best_direction == 'left':
-            left(game_state)
-        elif best_direction == 'right':
-            right(game_state)
+    if current_direction in best_directions:
+        best_direction = current_direction
+    else:
+        best_direction = best_directions[0]
+
+    if best_direction == 'up':
+        up(game_state)
+    elif best_direction == 'right':
+        right(game_state)
+    elif best_direction == 'left':
+        left(game_state)
+    elif best_direction == 'down':
+        down(game_state)
 
 def blinky_agent(ghost, game_state):
     #moves towards pacman
@@ -219,9 +218,6 @@ def run_away_from_pacman(ghost, game_state):
             best_pos = cand_pos
             best_dir = dir
     ghost['direction'] = best_dir
-    
-    
-
 
 def get_neighbours(s, valid_positions):
     valid_neighbours = []
@@ -231,7 +227,17 @@ def get_neighbours(s, valid_positions):
             if (x, y) in valid_positions:
                 valid_neighbours.append(valid_positions.index((x,y)))
     return valid_neighbours
-            
 
+
+def __calculate_score(game_state, perceptions_functions_by_direction):
+
+    if perceptions_functions_by_direction[0](game_state):
+        return float('-inf')
+
+    dots = perceptions_functions_by_direction[1](game_state, DISTANCE)
+    ghosts = perceptions_functions_by_direction[2](game_state, DISTANCE)
+    frightened = perceptions_functions_by_direction[3](game_state, DISTANCE)
+
+    score = dots - 15 * ghosts + 10 * frightened
     
-    
+    return score
