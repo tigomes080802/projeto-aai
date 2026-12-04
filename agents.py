@@ -10,26 +10,26 @@ available_directions = {
     'up': [
         pacman_perceptions.wall_up, 
         pacman_perceptions.count_dots_up,
-        pacman_perceptions.ghost_up,
-        pacman_perceptions.ghost_frightened_up
+        pacman_perceptions.count_ghosts_up,
+        pacman_perceptions.count_ghosts_frightened_up
     ], 
     'right': [
         pacman_perceptions.wall_right, 
         pacman_perceptions.count_dots_right,
-        pacman_perceptions.ghost_right,
-        pacman_perceptions.ghost_frightened_right
+        pacman_perceptions.count_ghosts_right,
+        pacman_perceptions.count_ghosts_frightened_right
     ],
     'left': [
         pacman_perceptions.wall_left, 
         pacman_perceptions.count_dots_left,
-        pacman_perceptions.ghost_left,
-        pacman_perceptions.ghost_frightened_left
+        pacman_perceptions.count_ghosts_left,
+        pacman_perceptions.count_ghosts_frightened_left
     ], 
     'down': [
         pacman_perceptions.wall_down, 
         pacman_perceptions.count_dots_down,
-        pacman_perceptions.count_ghost_down,
-        pacman_perceptions.ghost_frightened_down
+        pacman_perceptions.count_ghosts_down,
+        pacman_perceptions.count_ghosts_frightened_down
     ]
 }
 
@@ -97,36 +97,21 @@ def pacman_reactive_agent(game_state):
     best_score = -1
     best_direction = game_state['pacman']['direction']
 
-    print("\n  ## Pacman Reactive Agent Decision Making ###")
-
     for direction, perceptions_functions_by_direction in available_directions.items():
         score = 0
-        print(f"\t\t Checking direction: {direction}")
         if perceptions_functions_by_direction[0](game_state):
-            print(f"\t\t Direction {direction} is blocked by a wall.")
             score = -99999
         else:
-            print(f"\t\t Direction {direction} is clear.")
 
             dots = perceptions_functions_by_direction[1](game_state, DISTANCE)              # dots
-            print(f"\t\t\t Dots in direction {direction}: {dots}")
             ghost = perceptions_functions_by_direction[2](game_state, DISTANCE)             # ghost
-            print(f"\t\t\t Ghost in direction {direction}: {ghost}")
             ghost_frightened = perceptions_functions_by_direction[3](game_state, DISTANCE)  # ghost_frightened
-            print(f"\t\t\t Frightened ghost in direction {direction}: {ghost_frightened}")
 
             score = dots - 15 * ghost + 10 * ghost_frightened
 
-            print(f"\t\t Score for direction {direction}: {score}")
-
         if score > best_score:
-            print(f"\t\t New best direction: {direction} with score {score}")
             best_score = score
             best_direction = direction
-
-        print(f"\t\t ###################################")
-
-    print(f"\t Best direction chosen: {best_direction} with score {best_score}")
 
     if best_direction:
         if best_direction == 'up':
@@ -137,9 +122,6 @@ def pacman_reactive_agent(game_state):
             left(game_state)
         elif best_direction == 'right':
             right(game_state)
-
-    print("### End of Pacman Reactive Agent Decision Making ###\n")
-    
 
 def blinky_agent(ghost, game_state):
     #moves towards pacman

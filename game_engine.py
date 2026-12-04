@@ -7,11 +7,11 @@ pygame.init()
 
 # Constants
 WINDOW_WIDTH, WINDOW_HEIGHT = 600, 600
-FPS = 1
+FPS = 10
 VISUALISE = True
 
-#FPS = 0
-#VISUALISE = False
+# FPS = 0
+# VISUALISE = False
 
 SCARED_GHOST_STEPS = 100 #steps
 PACMAN_CONTINUOUS_MOTION = True
@@ -304,7 +304,6 @@ def main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file = "o
     
 
     while game_state['running']:
-        import time
         if not PACMAN_CONTINUOUS_MOTION:
             pacman['direction'] = None
                     
@@ -336,7 +335,6 @@ def main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file = "o
             draw_grid(screen, game_state)
         pygame.display.flip()
         clock.tick(FPS)
-        time.sleep(5)
 
     if game_state['won']:
         print("You won! Score:", game_state['score'])        

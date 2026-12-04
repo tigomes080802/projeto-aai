@@ -16,6 +16,23 @@ def ghost_up(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_up(game_state, range=1):
+    pacman = game_state['pacman']
+    
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
+                    count += 1
+                    
+            visibility += 1
+    return count
+
 def ghost_down(game_state, range=1):
     pacman = game_state['pacman']
     
@@ -32,6 +49,23 @@ def ghost_down(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_down(game_state, range=1):
+    pacman = game_state['pacman']
+    
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
+                    count += 1
+
+            visibility += 1
+    return count
+
 def ghost_left(game_state, range=1):
     pacman = game_state['pacman']
     
@@ -46,6 +80,22 @@ def ghost_left(game_state, range=1):
                     return True
             visibility += 1
     return False
+
+def count_ghosts_left(game_state, range=1):
+    pacman = game_state['pacman']
+    
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x']- visibility:
+                    count += 1
+            visibility += 1
+    return count
 
 def ghost_right(game_state, range=1):
     pacman = game_state['pacman']
@@ -62,6 +112,21 @@ def ghost_right(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_right(game_state, range=1):
+    pacman = game_state['pacman']
+    
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x'] + visibility:
+                    count += 1
+            visibility += 1
+    return count
 
 def dot_up(game_state, range=1):
     pacman = game_state['pacman']
@@ -191,35 +256,6 @@ def count_dots_right(game_state, range=1):
             visibility += 1
     return count
 
-# def count_dots(game_state, direction, range=1):
-#     pacman = game_state['pacman']
-
-#     directions = {
-#         'up': (0, -1),
-#         'down': (0, 1),
-#         'left': (-1, 0),
-#         'right': (1, 0)
-#     }
-
-#     dx, dy = directions[direction]
-
-#     count = 0
-#     visibility = 0
-#     while(visibility < range):
-#         x = pacman['x'] + dx * visibility
-#         y = pacman['y'] + dy * visibility
-
-#         ##check how far we can see. This is limited by both range and walls
-#         if y < 0 or y >= len(game_state['grid']) or x < 0 or x >= len(game_state['grid'][y]) or game_state['grid'][y][x] == game_engine.WALL:
-#             break
-#         else:
-#             if game_state['grid'][y][x] == game_engine.DOT:
-#                 count += 1
-#             elif game_state['grid'][y][x] == game_engine.POWER_PELLET:
-#                 count += 5
-#             visibility += 1
-#     return count
-
 def ghost_frightened_up(game_state, range=1):
     pacman = game_state['pacman']
     
@@ -234,6 +270,22 @@ def ghost_frightened_up(game_state, range=1):
                     return True
             visibility += 1
     return False
+
+def count_ghosts_frightened_up(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
+                    count += 1
+            visibility += 1
+    return count
 
 def ghost_frightened_down(game_state, range=1):
     pacman = game_state['pacman']
@@ -251,6 +303,22 @@ def ghost_frightened_down(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_frightened_down(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
+                    count += 1
+            visibility += 1
+    return count
+
 def ghost_frightened_left(game_state, range=1):
     pacman = game_state['pacman']
     
@@ -267,6 +335,22 @@ def ghost_frightened_left(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_frightened_left(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x']- visibility:
+                    count += 1
+            visibility += 1
+    return count
+
 def ghost_frightened_right(game_state, range=1):
     pacman = game_state['pacman']
         
@@ -282,7 +366,21 @@ def ghost_frightened_right(game_state, range=1):
             visibility += 1
     return False
 
+def count_ghosts_frightened_right(game_state, range=1):
+    pacman = game_state['pacman']
 
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
+            break
+        else:
+            for ghost in game_state['ghosts']:
+                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x'] + visibility:
+                    count += 1
+            visibility += 1
+    return count
 
 def wall_up(game_state):
     pacman = game_state['pacman']

@@ -21,5 +21,5 @@ if __name__ == "__main__":
         pacman_policy = agents.pacman_reactive_agent    
         ghost_policies = [agents.blinky_agent, agents.pinky_agent, agents.inky_agent, agents.clyde_agent] 
         frightened_ghost_policies = [agents.run_away_from_pacman for _ in range(4)]
-        scores[i] = game_engine.main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file='maps/originalClassic-single-ghost.txt')
+        scores[i] = game_engine.main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file='maps/originalClassic.txt')
     print("Average score: ", np.mean(scores), "Standard deviation: ", np.std(scores))
