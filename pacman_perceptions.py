@@ -76,6 +76,24 @@ def dot_up(game_state, range=1):
                 return True
             visibility += 1
     return False
+
+def count_dots_up(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            if game_state['grid'][pacman['y']-visibility][pacman['x']] == game_engine.DOT:
+                count += 1
+            elif game_state['grid'][pacman['y']-visibility][pacman['x']] == game_engine.POWER_PELLET:
+                count += 5
+            visibility += 1
+    return count
+
     
 def dot_down(game_state, range=1):
     pacman = game_state['pacman']
@@ -91,6 +109,22 @@ def dot_down(game_state, range=1):
             visibility += 1
     return False
 
+def count_dots_down(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
+            break
+        else:
+            if game_state['grid'][pacman['y']+visibility][pacman['x']] == game_engine.DOT:
+                count += 1
+            elif game_state['grid'][pacman['y']+visibility][pacman['x']] == game_engine.POWER_PELLET:
+                count += 5
+            visibility += 1
+    return count
 
     
 def dot_left(game_state, range=1):
@@ -106,8 +140,24 @@ def dot_left(game_state, range=1):
                 return True
             visibility += 1
     return False
-    
-    
+
+def count_dots_left(game_state, range=1):
+    pacman = game_state['pacman']
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
+            break
+        else:
+            if game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.DOT:
+                count += 1
+            elif game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.POWER_PELLET:
+                count += 5
+            visibility += 1
+    return count
+
 def dot_right(game_state, range=1):
     pacman = game_state['pacman']
     
@@ -121,6 +171,54 @@ def dot_right(game_state, range=1):
                 return True
             visibility += 1
     return False
+
+def count_dots_right(game_state, range=1):
+    pacman = game_state['pacman']
+
+    
+
+    count = 0
+    visibility = 0
+    while(visibility < range):
+        ##check how far we can see. This is limited by both range and walls
+        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
+            break
+        else:
+            if game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.DOT:
+                count += 1
+            elif game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.POWER_PELLET:
+                count += 5
+            visibility += 1
+    return count
+
+# def count_dots(game_state, direction, range=1):
+#     pacman = game_state['pacman']
+
+#     directions = {
+#         'up': (0, -1),
+#         'down': (0, 1),
+#         'left': (-1, 0),
+#         'right': (1, 0)
+#     }
+
+#     dx, dy = directions[direction]
+
+#     count = 0
+#     visibility = 0
+#     while(visibility < range):
+#         x = pacman['x'] + dx * visibility
+#         y = pacman['y'] + dy * visibility
+
+#         ##check how far we can see. This is limited by both range and walls
+#         if y < 0 or y >= len(game_state['grid']) or x < 0 or x >= len(game_state['grid'][y]) or game_state['grid'][y][x] == game_engine.WALL:
+#             break
+#         else:
+#             if game_state['grid'][y][x] == game_engine.DOT:
+#                 count += 1
+#             elif game_state['grid'][y][x] == game_engine.POWER_PELLET:
+#                 count += 5
+#             visibility += 1
+#     return count
 
 def ghost_frightened_up(game_state, range=1):
     pacman = game_state['pacman']
