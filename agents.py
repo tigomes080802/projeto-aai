@@ -106,6 +106,17 @@ def pacman_reactive_agent(game_state):
         if scores[direction] == best_score:
             best_directions.append(direction)
 
+    if best_score < 0:
+        threshold = best_score
+    else:
+        threshold = best_score * 0.85
+
+    best_directions = []
+
+    for direction in available_directions:
+        if scores[direction] >= threshold:
+            best_directions.append(direction)
+
     current_direction = game_state['pacman']['direction']
 
     if current_direction in best_directions:
