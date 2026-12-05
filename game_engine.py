@@ -1,5 +1,4 @@
 import pygame
-import time
 import agents
 
 # Initialize Pygame
@@ -9,11 +8,9 @@ pygame.init()
 WINDOW_WIDTH, WINDOW_HEIGHT = 600, 600
 FPS = 10
 VISUALISE = True
-FPS = 10000
-# VISUALISE = True
 
 # FPS = 0
-VISUALISE = False
+# VISUALISE = False
 
 SCARED_GHOST_STEPS = 100 #steps
 PACMAN_CONTINUOUS_MOTION = True
