@@ -108,29 +108,25 @@ def pacman_reactive_agent(game_state):
     if best_score <= 0:
         threshold = best_score
     else:
-        # threshold = best_score * 0.80
-        threshold = best_score
-
+        threshold = best_score * 0.90
 
     best_directions = []
-
     for direction in available_directions:
         if scores[direction] >= threshold:
             best_directions.append(direction)
 
     current_direction = pacman_perceptions.current_direction(game_state)
-
     if current_direction in best_directions:
         best_direction = current_direction
     else:
         best_direction = best_directions[0]
-
         opposite = available_directions[current_direction]['opposite']
 
         no_reverse = []
         for direction in best_directions:
             if direction != opposite:
                 no_reverse.append(direction)
+
         best_direction = (no_reverse or best_directions)[0]
 
     if best_direction == 'up':
