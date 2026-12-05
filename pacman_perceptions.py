@@ -409,3 +409,6 @@ def wall_right(game_state):
     if pacman['x'] == game_state['grid_size'][0]-1 or game_state['grid'][pacman['y']][pacman['x'] + 1] == game_engine.WALL:
         return True
     return False
+
+def current_direction(game_state):
+    return game_state['pacman']['direction']
