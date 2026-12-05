@@ -101,7 +101,7 @@ def pacman_reactive_agent(game_state):
     scores = {}
 
     for direction, perceptions in available_directions.items():
-            scores[direction] = __calculate_score(game_state, perceptions)
+        scores[direction] = __calculate_score(game_state, perceptions)
 
     best_score = max(scores.values())
     best_directions = []
