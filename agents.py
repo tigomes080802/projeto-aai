@@ -7,30 +7,34 @@ import numpy as np
 DISTANCE = 10
 
 available_directions = {
-    'up': [
-        pacman_perceptions.wall_up, 
-        pacman_perceptions.count_dots_up,
-        pacman_perceptions.count_ghosts_up,
-        pacman_perceptions.count_ghosts_frightened_up
-    ], 
-    'right': [
-        pacman_perceptions.wall_right, 
-        pacman_perceptions.count_dots_right,
-        pacman_perceptions.count_ghosts_right,
-        pacman_perceptions.count_ghosts_frightened_right
-    ],
-    'left': [
-        pacman_perceptions.wall_left, 
-        pacman_perceptions.count_dots_left,
-        pacman_perceptions.count_ghosts_left,
-        pacman_perceptions.count_ghosts_frightened_left
-    ], 
-    'down': [
-        pacman_perceptions.wall_down, 
-        pacman_perceptions.count_dots_down,
-        pacman_perceptions.count_ghosts_down,
-        pacman_perceptions.count_ghosts_frightened_down
-    ]
+    'up': {
+        'wall': pacman_perceptions.wall_up,
+        'dots': pacman_perceptions.count_dots_up,
+        'ghosts': pacman_perceptions.count_ghosts_up,
+        'frightened': pacman_perceptions.count_ghosts_frightened_up,
+        'opposite': 'down'
+    },
+    'right': {
+        'wall': pacman_perceptions.wall_right,
+        'dots': pacman_perceptions.count_dots_right,
+        'ghosts': pacman_perceptions.count_ghosts_right,
+        'frightened': pacman_perceptions.count_ghosts_frightened_right,
+        'opposite': 'left'
+    },
+    'left': {
+        'wall': pacman_perceptions.wall_left,
+        'dots': pacman_perceptions.count_dots_left,
+        'ghosts': pacman_perceptions.count_ghosts_left,
+        'frightened': pacman_perceptions.count_ghosts_frightened_left,
+        'opposite': 'right'
+    },
+    'down': {
+        'wall': pacman_perceptions.wall_down,
+        'dots': pacman_perceptions.count_dots_down,
+        'ghosts': pacman_perceptions.count_ghosts_down,
+        'frightened': pacman_perceptions.count_ghosts_frightened_down,
+        'opposite': 'up'
+    }
 }
 
 def keyboard_controller(game_state):
@@ -97,15 +101,15 @@ def pacman_reactive_agent(game_state):
     best_score = -1
     best_direction = game_state['pacman']['direction']
 
-    for direction, perceptions_functions_by_direction in available_directions.items():
+    for direction, perceptions in available_directions.items():
         score = 0
-        if perceptions_functions_by_direction[0](game_state):
+        if perceptions['wall'](game_state):
             score = -99999
         else:
 
-            dots = perceptions_functions_by_direction[1](game_state, DISTANCE)              # dots
-            ghost = perceptions_functions_by_direction[2](game_state, DISTANCE)             # ghost
-            ghost_frightened = perceptions_functions_by_direction[3](game_state, DISTANCE)  # ghost_frightened
+            dots = perceptions['dots'](game_state, DISTANCE)                    # dots
+            ghost = perceptions['ghosts'](game_state, DISTANCE)                 # ghost
+            ghost_frightened = perceptions['frightened'](game_state, DISTANCE)  # ghost_frightened
 
             score = dots - 15 * ghost + 10 * ghost_frightened
 
