@@ -108,7 +108,7 @@ def pacman_reactive_agent(game_state):
     if best_score <= 0:
         threshold = best_score
     else:
-        threshold = best_score * 0.90
+        threshold = best_score * 0.45
 
     best_directions = []
     for direction in available_directions:
@@ -246,7 +246,6 @@ def get_neighbours(s, valid_positions):
 
 
 def __calculate_score(game_state, perceptions):
-
     if perceptions['wall'](game_state):
         return float('-inf')
 
@@ -254,5 +253,5 @@ def __calculate_score(game_state, perceptions):
     ghosts = perceptions['ghosts'](game_state, DISTANCE)
     frightened = perceptions['frightened'](game_state, DISTANCE)
 
-    score = dots - 15 * ghosts + 5 * frightened 
+    score = dots + ghosts + frightened 
     return score
