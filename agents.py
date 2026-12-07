@@ -64,11 +64,97 @@ def right(game_state):
     game_engine.set_pacman_direction(game_state,'right')
     
 ##---TP1---    
-def pacman_reactive_agent(game_state):
-    ##TODO: Implement the reactive agent
-    random.choice([up, down, left, right])(game_state)
+# ============================================================
+# ============= PRODUCTION SYSTEM (AGENT A) ==================
+# ============================================================
 
-    
+# Directions in clockwise order, used to find what is to the right, left or back
+_ORDER = ['up', 'right', 'down', 'left']
+
+# Action function that turns Pac-Man towards each direction
+_ACTIONS = {'up': up, 'down': down, 'left': left, 'right': right}
+
+def pacman_reactive_agent_A(game_state):
+    """
+    Moves Pac-Man with the final production system of Agent A.
+
+    Only the first rule whose condition is true is applied. The agent keeps one
+    bit of memory, U, with the last side it turned to at a wall.
+
+    Args:
+        game_state (dict): Current game state.
+    """
+    pp = pacman_perceptions
+    pacman = game_state['pacman']
+
+    # Side of the last alternating turn at a wall (1 bit memory)
+    pacman.setdefault('U', 'RIGHT')
+    U = pacman['U']                  
+
+    # Relative directions
+    i = _ORDER.index(pacman['direction'])             # Index of the current heading in the clockwise order
+    FRONT = _ORDER[i]                                 # Current heading
+    RIGHT = _ORDER[(i + 1) % 4]                       # Next direction clockwise
+    LEFT = _ORDER[(i - 1) % 4]                        # Next direction anticlockwise
+    BACK = _ORDER[(i + 2) % 4]                        # Direction opposite to the heading
+    side = {'RIGHT': RIGHT, 'LEFT': LEFT}             # Maps each side to its absolute direction
+    opposite_U = 'LEFT' if U == 'RIGHT' else 'RIGHT'  # Side opposite to the one held in memory
+
+    # Auxiliary definitions
+    def danger(d):
+        """
+        Checks for a dangerous ghost in a direction.
+
+        Args:
+            d (str): 'up', 'down', 'left' or 'right'.
+
+        Returns:
+            bool: True if any ghost is seen within its reaction distance.
+        """
+        return (pp.GB(game_state, d) or pp.GP(game_state, d)
+                or pp.GI(game_state, d) or pp.GC(game_state, d))
+
+    def free(d):
+        """
+        Checks whether Pac-Man can safely move in a direction.
+
+        Args:
+            d (str): 'up', 'down', 'left' or 'right'.
+
+        Returns:
+            bool: True if there is no wall and no danger.
+        """
+        return not pp.W(game_state, d) and not danger(d)
+
+    def turn(d):
+        """
+        Turns Pac-Man towards a direction.
+
+        Args:
+            d (str): 'up', 'down', 'left' or 'right'.
+        """
+        _ACTIONS[d](game_state)
+
+    if danger(FRONT) and free(RIGHT):                                                    # R1
+        turn(RIGHT)
+    elif danger(FRONT) and free(LEFT):                                                   # R2
+        turn(LEFT)
+    elif danger(FRONT) and free(BACK):                                                   # R3
+        turn(BACK)
+    elif not pp.F(game_state, FRONT) and pp.F(game_state, RIGHT) and free(RIGHT):        # R4
+        turn(RIGHT)
+    elif not pp.F(game_state, FRONT) and pp.F(game_state, LEFT) and free(LEFT):          # R5
+        turn(LEFT)
+    elif pp.W(game_state, FRONT) and free(side[opposite_U]):                             # R6
+        turn(side[opposite_U])
+        pacman['U'] = opposite_U
+    elif pp.W(game_state, FRONT) and free(side[U]):                                      # R7
+        turn(side[U])
+    elif pp.W(game_state, FRONT):                                                        # R8
+        turn(BACK)
+    else:                                                                                # R9
+        pass
+
 def blinky_agent(ghost, game_state):
     #moves towards pacman
     pacman = game_state['pacman']
