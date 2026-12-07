@@ -18,8 +18,8 @@ if __name__ == "__main__":
     for i in range(100):
         print(f"Game {i+1}:", end=" ")
         random.seed(i+1)
-        pacman_policy = agents.pacman_reactive_agent_A
-        # pacman_policy = agents.pacman_reactive_agent_B
+        # pacman_policy = agents.pacman_reactive_agent_A
+        pacman_policy = agents.pacman_reactive_agent_B
         ghost_policies = [agents.blinky_agent, agents.pinky_agent, agents.inky_agent, agents.clyde_agent] 
         frightened_ghost_policies = [agents.run_away_from_pacman for _ in range(4)]
         scores[i] = game_engine.main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file='maps/originalClassic.txt')
