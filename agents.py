@@ -4,7 +4,7 @@ import pacman_perceptions
 import random
 import numpy as np
 
-DISTANCE = 10
+DISTANCE = 9
 
 available_directions = {
     'up': {
@@ -108,7 +108,7 @@ def pacman_reactive_agent(game_state):
     if best_score <= 0:
         threshold = best_score
     else:
-        threshold = best_score * 0.45
+        threshold = best_score * 0.35
 
     best_directions = []
     for direction in available_directions:

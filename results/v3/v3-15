@@ -1,4 +1,4 @@
-Game 1: Game Over! Score: 192
+Game 1: You won! Score: 249
 Game 2: Game Over! Score: 158
 Game 3: Game Over! Score: 251
 Game 4: Game Over! Score: 136
@@ -52,7 +52,7 @@ Game 51: Game Over! Score: 146
 Game 52: Game Over! Score: 136
 Game 53: Game Over! Score: 136
 Game 54: Game Over! Score: 136
-Game 55: Game Over! Score: 185
+Game 55: Game Over! Score: 253
 Game 56: Game Over! Score: 136
 Game 57: Game Over! Score: 136
 Game 58: Game Over! Score: 136
@@ -67,7 +67,7 @@ Game 66: Game Over! Score: 136
 Game 67: Game Over! Score: 247
 Game 68: Game Over! Score: 136
 Game 69: Game Over! Score: 136
-Game 70: Game Over! Score: 236
+Game 70: Game Over! Score: 241
 Game 71: Game Over! Score: 40
 Game 72: Game Over! Score: 158
 Game 73: Game Over! Score: 136
@@ -98,5 +98,5 @@ Game 97: Game Over! Score: 136
 Game 98: Game Over! Score: 40
 Game 99: Game Over! Score: 136
 Game 100: Game Over! Score: 261
-Average score:  144.98 Standard deviation:  48.575092382825176
-won=1
+Average score:  146.28 Standard deviation:  50.53673515374732
+won=2
