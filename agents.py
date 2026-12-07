@@ -253,5 +253,5 @@ def __calculate_score(game_state, perceptions):
     ghosts = perceptions['ghosts'](game_state, DISTANCE)
     frightened = perceptions['frightened'](game_state, DISTANCE)
 
-    score = dots + ghosts + frightened 
+    score = dots - 15 * ghosts + 5 * frightened  
     return score

@@ -1,10 +1,5 @@
 import game_engine
 
-PELLET_WEIGHT = 1
-POWER_PELLET_WEIGHT = 5
-GHOST_WEIGHT = 15
-FRIGHTENED_WEIGHT = 2
-
 def ghost_up(game_state, range=1):
     pacman = game_state['pacman']
         
@@ -33,7 +28,7 @@ def count_ghosts_up(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
-                    count -= GHOST_WEIGHT * (range - visibility)
+                    count += 1
 
             visibility += 1
     return count
@@ -66,7 +61,7 @@ def count_ghosts_down(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
-                    count -= GHOST_WEIGHT * (range - visibility)
+                    count += 1
 
             visibility += 1
     return count
@@ -98,7 +93,7 @@ def count_ghosts_left(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] and ghost['x'] == pacman['x'] - visibility:
-                    count -= GHOST_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
@@ -129,7 +124,7 @@ def count_ghosts_right(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and not ghost['scared'] and ghost['y'] == pacman['y'] and ghost['x'] == pacman['x'] + visibility:
-                    count -= GHOST_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
@@ -158,9 +153,9 @@ def count_dots_up(game_state, range=1):
             break
         else:
             if game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.DOT:
-                count += PELLET_WEIGHT * (range - visibility)
+                count += 1
             elif game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.POWER_PELLET:
-                count += POWER_PELLET_WEIGHT * (range - visibility)
+                count += 5
             visibility += 1
     return count
 
@@ -189,9 +184,9 @@ def count_dots_down(game_state, range=1):
             break
         else:
             if game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.DOT:
-                count += PELLET_WEIGHT * (range - visibility)
+                count += 1
             elif game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.POWER_PELLET:
-                count += POWER_PELLET_WEIGHT * (range - visibility)
+                count += 5
             visibility += 1
     return count
 
@@ -220,9 +215,9 @@ def count_dots_left(game_state, range=1):
             break
         else:
             if game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.DOT:
-                count += PELLET_WEIGHT * (range - visibility)
+                count += 1
             elif game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.POWER_PELLET:
-                count += POWER_PELLET_WEIGHT * (range - visibility)
+                count += 5
             visibility += 1
     return count
 
@@ -251,9 +246,9 @@ def count_dots_right(game_state, range=1):
             break
         else:
             if game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.DOT:
-                count += PELLET_WEIGHT * (range - visibility)
+                count += 1
             elif game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.POWER_PELLET:
-                count += POWER_PELLET_WEIGHT * (range - visibility)
+                count += 5
             visibility += 1
     return count
 
@@ -284,7 +279,7 @@ def count_ghosts_frightened_up(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
-                    count += FRIGHTENED_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
@@ -316,7 +311,7 @@ def count_ghosts_frightened_down(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
-                    count += FRIGHTENED_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
@@ -348,7 +343,7 @@ def count_ghosts_frightened_left(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] and ghost['x'] == pacman['x'] - visibility:
-                    count += FRIGHTENED_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
@@ -379,7 +374,7 @@ def count_ghosts_frightened_right(game_state, range=1):
         else:
             for ghost in game_state['ghosts']:
                 if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] and ghost['x'] == pacman['x'] + visibility:
-                    count += FRIGHTENED_WEIGHT * (range - visibility)
+                    count += 1
             visibility += 1
     return count
 
