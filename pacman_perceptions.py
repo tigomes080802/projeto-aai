@@ -22,7 +22,6 @@ def count_ghosts_up(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -55,7 +54,6 @@ def count_ghosts_down(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -87,7 +85,6 @@ def count_ghosts_left(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
             break
         else:
@@ -118,7 +115,6 @@ def count_ghosts_right(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
             break
         else:
@@ -148,7 +144,6 @@ def count_dots_up(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -180,7 +175,6 @@ def count_dots_down(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -212,7 +206,6 @@ def count_dots_left(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
             break
         else:
@@ -240,12 +233,9 @@ def dot_right(game_state, range=1):
 def count_dots_right(game_state, range=1):
     pacman = game_state['pacman']
 
-    
-
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
             break
         else:
@@ -277,7 +267,6 @@ def count_ghosts_frightened_up(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -309,7 +298,6 @@ def count_ghosts_frightened_down(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
             break
         else:
@@ -341,7 +329,6 @@ def count_ghosts_frightened_left(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
             break
         else:
@@ -372,7 +359,6 @@ def count_ghosts_frightened_right(game_state, range=1):
     count = 0
     visibility = 0
     while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
         if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
             break
         else:
