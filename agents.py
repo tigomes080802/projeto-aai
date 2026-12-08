@@ -4,42 +4,6 @@ import pacman_perceptions
 import random
 import numpy as np
 
-
-# ============================================================
-# ============= PRODUCTION SYSTEM (AGENT B) ==================
-# ============================================================
-DISTANCE = 9
-available_directions = {
-    'up': {
-        'wall': pacman_perceptions.wall_up,
-        'dots': pacman_perceptions.count_dots_up,
-        'ghosts': pacman_perceptions.count_ghosts_up,
-        'frightened': pacman_perceptions.count_ghosts_frightened_up,
-        'opposite': 'down'
-    },
-    'right': {
-        'wall': pacman_perceptions.wall_right,
-        'dots': pacman_perceptions.count_dots_right,
-        'ghosts': pacman_perceptions.count_ghosts_right,
-        'frightened': pacman_perceptions.count_ghosts_frightened_right,
-        'opposite': 'left'
-    },
-    'left': {
-        'wall': pacman_perceptions.wall_left,
-        'dots': pacman_perceptions.count_dots_left,
-        'ghosts': pacman_perceptions.count_ghosts_left,
-        'frightened': pacman_perceptions.count_ghosts_frightened_left,
-        'opposite': 'right'
-    },
-    'down': {
-        'wall': pacman_perceptions.wall_down,
-        'dots': pacman_perceptions.count_dots_down,
-        'ghosts': pacman_perceptions.count_ghosts_down,
-        'frightened': pacman_perceptions.count_ghosts_frightened_down,
-        'opposite': 'up'
-    }
-}
-
 def keyboard_controller(game_state):
     direction = None
     for event in pygame.event.get():
@@ -192,8 +156,46 @@ def pacman_reactive_agent_A(game_state):
         pass
 
 # ============================================================
+# ============================================================
+# ============================================================
+
+
+# ============================================================
 # ============= PRODUCTION SYSTEM (AGENT B) ==================
 # ============================================================
+
+DISTANCE = 9
+
+available_directions = {
+    'up': {
+        'wall': pacman_perceptions.wall_up,
+        'dots': pacman_perceptions.count_dots_up,
+        'ghosts': pacman_perceptions.count_ghosts_up,
+        'frightened': pacman_perceptions.count_ghosts_frightened_up,
+        'opposite': 'down'
+    },
+    'right': {
+        'wall': pacman_perceptions.wall_right,
+        'dots': pacman_perceptions.count_dots_right,
+        'ghosts': pacman_perceptions.count_ghosts_right,
+        'frightened': pacman_perceptions.count_ghosts_frightened_right,
+        'opposite': 'left'
+    },
+    'left': {
+        'wall': pacman_perceptions.wall_left,
+        'dots': pacman_perceptions.count_dots_left,
+        'ghosts': pacman_perceptions.count_ghosts_left,
+        'frightened': pacman_perceptions.count_ghosts_frightened_left,
+        'opposite': 'right'
+    },
+    'down': {
+        'wall': pacman_perceptions.wall_down,
+        'dots': pacman_perceptions.count_dots_down,
+        'ghosts': pacman_perceptions.count_ghosts_down,
+        'frightened': pacman_perceptions.count_ghosts_frightened_down,
+        'opposite': 'up'
+    }
+}
 
 def pacman_reactive_agent_B(game_state):
     scores = {}
@@ -235,6 +237,10 @@ def pacman_reactive_agent_B(game_state):
         left(game_state)
     elif best_direction == 'down':
         down(game_state)
+
+# ============================================================
+# ============================================================
+# ============================================================
 
 def blinky_agent(ghost, game_state):
     #moves towards pacman
