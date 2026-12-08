@@ -62,7 +62,7 @@ def left(game_state):
     
 def right(game_state):
     game_engine.set_pacman_direction(game_state,'right')
-    
+
 ##---TP1---    
 # ============================================================
 # ============= PRODUCTION SYSTEM (AGENT A) ==================
@@ -154,6 +154,93 @@ def pacman_reactive_agent_A(game_state):
         turn(BACK)
     else:                                                                                # R9
         pass
+
+# ============================================================
+# ============================================================
+# ============================================================
+
+
+# ============================================================
+# ============= PRODUCTION SYSTEM (AGENT B) ==================
+# ============================================================
+
+DISTANCE = 9
+
+available_directions = {
+    'up': {
+        'wall': pacman_perceptions.wall_up,
+        'dots': pacman_perceptions.count_dots_up,
+        'ghosts': pacman_perceptions.count_ghosts_up,
+        'frightened': pacman_perceptions.count_ghosts_frightened_up,
+        'opposite': 'down'
+    },
+    'right': {
+        'wall': pacman_perceptions.wall_right,
+        'dots': pacman_perceptions.count_dots_right,
+        'ghosts': pacman_perceptions.count_ghosts_right,
+        'frightened': pacman_perceptions.count_ghosts_frightened_right,
+        'opposite': 'left'
+    },
+    'left': {
+        'wall': pacman_perceptions.wall_left,
+        'dots': pacman_perceptions.count_dots_left,
+        'ghosts': pacman_perceptions.count_ghosts_left,
+        'frightened': pacman_perceptions.count_ghosts_frightened_left,
+        'opposite': 'right'
+    },
+    'down': {
+        'wall': pacman_perceptions.wall_down,
+        'dots': pacman_perceptions.count_dots_down,
+        'ghosts': pacman_perceptions.count_ghosts_down,
+        'frightened': pacman_perceptions.count_ghosts_frightened_down,
+        'opposite': 'up'
+    }
+}
+
+def pacman_reactive_agent_B(game_state):
+    scores = {}
+
+    for direction, perceptions in available_directions.items():
+        scores[direction] = __calculate_score(game_state, perceptions)
+
+    best_score = max(scores.values())
+
+    if best_score <= 0:
+        threshold = best_score
+    else:
+        threshold = best_score * 0.35
+
+    best_directions = []
+    for direction in available_directions:
+        if scores[direction] >= threshold:
+            best_directions.append(direction)
+
+    current_direction = pacman_perceptions.current_direction(game_state)
+    if current_direction in best_directions:
+        best_direction = current_direction
+    else:
+        best_direction = best_directions[0]
+        opposite = available_directions[current_direction]['opposite']
+
+        no_reverse = []
+        for direction in best_directions:
+            if direction != opposite:
+                no_reverse.append(direction)
+
+        best_direction = (no_reverse or best_directions)[0]
+
+    if best_direction == 'up':
+        up(game_state)
+    elif best_direction == 'right':
+        right(game_state)
+    elif best_direction == 'left':
+        left(game_state)
+    elif best_direction == 'down':
+        down(game_state)
+
+# ============================================================
+# ============================================================
+# ============================================================
 
 def blinky_agent(ghost, game_state):
     #moves towards pacman
@@ -251,9 +338,6 @@ def run_away_from_pacman(ghost, game_state):
             best_pos = cand_pos
             best_dir = dir
     ghost['direction'] = best_dir
-    
-    
-
 
 def get_neighbours(s, valid_positions):
     valid_neighbours = []
@@ -263,7 +347,15 @@ def get_neighbours(s, valid_positions):
             if (x, y) in valid_positions:
                 valid_neighbours.append(valid_positions.index((x,y)))
     return valid_neighbours
-            
 
-    
-    
+
+def __calculate_score(game_state, perceptions):
+    if perceptions['wall'](game_state):
+        return float('-inf')
+
+    dots = perceptions['dots'](game_state, DISTANCE)
+    ghosts = perceptions['ghosts'](game_state, DISTANCE)
+    frightened = perceptions['frightened'](game_state, DISTANCE)
+
+    score = dots - 15 * ghosts + 5 * frightened  
+    return score
